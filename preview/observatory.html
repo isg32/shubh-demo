@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ask Shubh: Observatory</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23140008' stroke='%23D4AF37' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23D4AF37'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,900;1,9..144,300;1,9..144,400;1,9..144,900&family=Inter:wght@300;400;500&family=Noto+Sans+Symbols&family=Noto+Sans+Symbols+2&display=swap" rel="stylesheet">
+<style>
+html{background:#140008;scroll-behavior:smooth}
+body{margin:0}
+a{color:#E9CE8E;text-decoration:none}a:hover{color:#F3EBDD}
+button:focus-visible,a:focus-visible{outline:2px solid #E9CE8E;outline-offset:3px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes face{from{transform:rotate(0deg) rotateX(-68deg)}to{transform:rotate(-360deg) rotateX(-68deg)}}
+@keyframes glow{0%,100%{box-shadow:0 0 14px 3px rgba(233,206,142,.55)}50%{box-shadow:0 0 30px 10px rgba(233,206,142,.85)}}
+@keyframes draw{0%{stroke-dashoffset:1}40%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:1}}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes twinkle{0%,100%{opacity:.25}50%{opacity:1}}
+.draw{stroke-dasharray:1;animation:draw 14s ease-in-out infinite}
+.rise{animation:rise 1.1s cubic-bezier(.2,.7,.2,1) both}
+.star{animation:twinkle 4s ease-in-out infinite}
+.nav{display:flex;gap:28px}
+.wide{display:flex}
+.fab{display:none}
+.bar{position:sticky;top:0;border-bottom:1px solid transparent;transition:background-color .35s,border-color .35s,box-shadow .35s}
+@media (max-width:860px){.nav,.wide{display:none}.fab{display:flex}}
+@media (prefers-reduced-motion:reduce){*{animation-play-state:paused!important;transition:none!important}.draw,.rise{animation:none!important}}
+.ball{position:absolute;width:50px;height:50px;margin:-25px 0 0 -25px;z-index:1;pointer-events:none;transition:left 1.4s cubic-bezier(.7,0,.2,1),top 1.4s cubic-bezier(.7,0,.2,1)}
+.ball b{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 36% 30%,#FFF8E1,#E9CE8E 75%);box-shadow:0 0 14px 3px rgba(212,175,55,.45),0 8px 14px rgba(0,0,0,.28);animation:hover 3.4s ease-in-out infinite}
+@keyframes hover{0%,100%{transform:translateY(-1.5px)}50%{transform:translateY(1.5px)}}
+
+#soon{position:fixed;left:50%;bottom:76px;transform:translate(-50%,12px);opacity:0;pointer-events:none;z-index:30;white-space:nowrap;padding:12px 20px;border-radius:999px;background:#fff;color:#140008;font:500 14px system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:.3s}
+#soon.on{opacity:1;transform:translate(-50%,0)}
+#switch{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:29;display:flex;align-items:center;gap:2px;padding:4px;border-radius:999px;background:rgba(10,10,10,.82);border:1px solid rgba(255,255,255,.18);font:500 13px system-ui,sans-serif;white-space:nowrap}
+#switch a{color:#fff;text-decoration:none;min-width:34px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:999px;padding:0 8px}
+#switch a:hover{background:rgba(255,255,255,.16);color:#fff}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<nav id="switch" aria-label="Design options"><a href="mystic.html" aria-label="Previous design">&#8249;</a><a href="index.html">All designs</a><a href="old-book.html" aria-label="Next design">&#8250;</a></nav>
+<div id="soon" role="status">Booking screens are the next step</div>
+<template id="page">
+<div style="background:#140008;color:#F3EBDD;font-family:Inter,sans-serif;overflow:clip;position:relative">
+
+<div aria-hidden="true" style="position:fixed;left:14px;top:20%;bottom:20%;width:1px;background:#38262B;z-index:5">
+  <div style="position:absolute;left:-12px;width:25px;height:25px;border-radius:50%;border:1px solid #D4AF37;background:#140008;display:flex;align-items:center;justify-content:center;font-family:'Noto Sans Symbols';font-size:14px;color:#E9CE8E;top:{{transitTop}}">{{transitGlyph}}</div>
+</div>
+
+<header class="bar" style="z-index:8;background-color:{{barBg}};border-bottom-color:{{barLine}};box-shadow:{{barShadow}};backdrop-filter:{{barBlur}};display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px clamp(16px,5vw,64px) 16px clamp(32px,5vw,64px)">
+  <a href="#top" style="font-family:Fraunces,serif;font-weight:900;font-size:28px;letter-spacing:-.02em;font-variation-settings:'opsz' 144;color:#F3EBDD">Ask <em style="color:#D4AF37">Shubh</em></a>
+  <nav class="nav" aria-label="Main" style="font-size:14px"><a href="#map" style="color:#D9CDC0">Chart</a><a href="#grahas" style="color:#D9CDC0">Grahas</a><a href="#readings" style="color:#D9CDC0">Readings</a><a href="#cta" style="color:#D9CDC0">Contact</a></nav>
+  <div style="display:flex;gap:10px">
+    <button onClick="{{toggleCur}}" aria-label="Switch currency" style="display:flex;min-height:44px;align-items:center;padding:0 16px;border-radius:999px;border:0;background:rgba(243,235,221,.09);color:#E9CE8E;font:13px Inter;cursor:pointer">{{currency}}</button>
+    <a class="wide" href="#readings" style="min-height:44px;align-items:center;padding:0 20px;border-radius:999px;background:#F3EBDD;color:#140008;font-size:14px;font-weight:500">Book now</a>
+    <button class="fab" onClick="{{toggleMenu}}" aria-label="{{menuLabel}}" aria-expanded="{{menuOpen}}" style="width:44px;height:44px;padding:0;align-items:center;justify-content:center;border-radius:50%;border:0;background:#F3EBDD;cursor:pointer">
+      <svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px" fill="none" stroke="#140008" stroke-width="1.8"><path d="{{menuIcon}}"></path></svg>
+    </button>
+  </div>
+  <sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
+    <nav class="fab" aria-label="Menu" style="position:absolute;right:16px;top:100%;flex-direction:column;min-width:220px;padding:10px 24px 20px;border-radius:24px;background:#1F090A;border:1px solid #8A6A22;box-shadow:0 18px 50px rgba(0,0,0,.6);font-family:Fraunces,serif;font-size:22px">
+      <a href="#map" onClick="{{closeMenu}}" style="color:#F3EBDD;padding:12px 0">Chart</a><a href="#grahas" onClick="{{closeMenu}}" style="color:#F3EBDD;padding:12px 0">Grahas</a><a href="#readings" onClick="{{closeMenu}}" style="color:#F3EBDD;padding:12px 0">Readings</a><a href="#cta" onClick="{{closeMenu}}" style="color:#F3EBDD;padding:12px 0">Contact</a><a href="#readings" onClick="{{closeMenu}}" style="margin-top:10px;min-height:48px;display:flex;align-items:center;justify-content:center;border-radius:999px;background:#D4AF37;color:#140008;font:500 15px Inter">Book now</a>
+    </nav>
+  </sc-if>
+</header>
+
+<section id="top" style="position:relative;text-align:center;min-height:clamp(600px,58vw,740px);display:flex;flex-direction:column;justify-content:center;padding:40px 24px 64px">
+  <div aria-hidden="true" style="position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:.28;display:flex;align-items:center;justify-content:center;perspective:1400px">
+    <div style="position:relative;width:clamp(620px,100vw,1220px);aspect-ratio:1;flex:none;transform-style:preserve-3d;transition:transform .6s ease-out;transform:{{tilt}}">
+      <svg viewBox="0 0 600 600" aria-hidden="true" style="position:absolute;inset:-4%;width:108%;height:108%" fill="none" stroke="#D4AF37"><circle cx="300" cy="300" r="298" opacity=".6"/><circle cx="300" cy="300" r="291" stroke-width="9" stroke-dasharray="1 9.15" opacity=".55"/><circle cx="300" cy="300" r="285" opacity=".35"/></svg>
+      <div style="position:absolute;left:50%;top:50%;width:13%;aspect-ratio:1;margin:-6.5% 0 0 -6.5%;transform:rotateX(-68deg)">
+        <svg viewBox="0 0 100 100" aria-hidden="true" style="width:100%;height:100%;overflow:visible" fill="none" stroke="#E9CE8E"><circle cx="50" cy="50" r="38" fill="#140008"/><circle cx="50" cy="50" r="46" stroke-width="7" stroke-dasharray="1 8" opacity=".8"/><path class="draw" pathLength="1" d="M50 14L81 68H19ZM50 86L19 32H81Z"/><circle cx="50" cy="50" r="4" fill="#E9CE8E"/></svg>
+      </div>
+      <sc-for list="{{orbits}}" as="o" hint-placeholder-count="9">
+        <div style="position:absolute;inset:{{o.inset}};border-radius:50%;border:1px solid rgba(212,175,55,.32);transform-style:preserve-3d;animation:spin {{o.dur}} linear infinite;animation-delay:{{o.delay}};animation-direction:{{o.dir}}">
+          <div style="position:absolute;left:50%;top:0;width:clamp(24px,3.4vw,42px);aspect-ratio:1;margin-left:clamp(-21px,-1.7vw,-12px);margin-top:clamp(-21px,-1.7vw,-12px);border-radius:50%;box-sizing:border-box;border:1px solid #D4AF37;background:#140008;display:flex;align-items:center;justify-content:center;color:#E9CE8E;font-family:'Noto Sans Symbols','Noto Sans Symbols 2';font-size:clamp(13px,1.8vw,22px);animation:face {{o.dur}} linear infinite;animation-delay:{{o.delay}};animation-direction:{{o.dir}}">{{o.glyph}}</div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+  <div class="rise" style="position:relative">
+    <p style="margin:16px 0 20px;font-size:11px;letter-spacing:.32em;color:#D4AF37;line-height:2">VEDIC ASTROLOGY · TAROT · SHUBHDEEP KOUR</p>
+    <h1 style="margin:0 auto;max-width:900px;font-family:Fraunces,serif;font-weight:300;font-size:clamp(50px,7.6vw,104px);line-height:1.02">Your life has a <em style="display:block;color:#E9CE8E">cosmic pattern</em></h1>
+    <p style="max-width:500px;margin:24px auto 32px;font-size:17px;line-height:1.7;color:#A59993">A precise Vedic reading of your birth chart — decoded by a practicing astrologer, not a generic app.</p>
+    <a href="#map" style="display:inline-flex;align-items:center;min-height:56px;padding:0 32px;border-radius:999px;background:#D4AF37;color:#140008;font-size:13px;font-weight:500;letter-spacing:.16em;text-transform:uppercase">Explore your chart →</a>
+  </div>
+  </section>
+
+<section id="map" style="border-top:1px solid #27141B;padding:clamp(64px,9vw,128px) clamp(32px,5vw,64px);display:flex;flex-wrap:wrap;gap:56px;align-items:center;justify-content:center">
+  <div style="flex:1 1 320px;max-width:440px">
+    <p style="margin:0 0 20px;font-size:11px;letter-spacing:.32em;color:#D4AF37">01 — YOUR COSMIC MAP</p>
+    <h2 style="margin:0 0 20px;font-family:Fraunces,serif;font-weight:300;font-size:clamp(34px,4vw,52px);line-height:1.12">Twelve houses. One pattern that's entirely yours.</h2>
+    <p style="margin:0 0 28px;color:#A59993;line-height:1.7">Tap a house to see what it governs. Watch the sky wheel unfold into your kundli.</p>
+    <div style="border-top:1px solid #38262B;border-bottom:1px solid #38262B;padding:20px 0;margin-bottom:24px" aria-live="polite">
+      <div style="font-family:Fraunces,serif;font-style:italic;font-size:34px;color:#E9CE8E">{{house.label}}</div>
+      <div style="margin-top:6px;font-size:11px;letter-spacing:.2em;color:#B0A59C;text-transform:uppercase">{{house.sub}}</div>
+    </div>
+    <button onClick="{{morph}}" style="min-height:48px;padding:0 24px;border-radius:999px;border:1px solid #8A6A22;background:transparent;color:#F3EBDD;font:12px Inter;letter-spacing:.16em;text-transform:uppercase;cursor:pointer">{{morphLabel}}</button>
+  </div>
+  <div style="flex:1 1 320px;max-width:520px;min-width:0">
+    <div style="position:relative;width:100%;aspect-ratio:1">
+      <svg viewBox="0 0 400 400" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%" fill="none" stroke="#D4AF37">
+        <g style="transition:opacity 1s,transform 1.2s;transform-origin:200px 200px;opacity:{{wheelOpacity}};transform:{{wheelTurn}}">
+          <circle cx="200" cy="200" r="192"/><circle cx="200" cy="200" r="186" stroke-width="8" stroke-dasharray="1 8.74" opacity=".6"/><circle cx="200" cy="200" r="118" opacity=".5"/><circle cx="200" cy="200" r="60" opacity=".4"/>
+          <path opacity=".4" d="M8 200H140M260 200H392M200 8V140M200 260V392M34 104L148 170M252 230L366 296M104 34L170 148M230 252L296 366M296 34L230 148M170 252L104 366M366 104L252 170M148 230L34 296"/>
+        </g>
+        <g style="transition:stroke-dashoffset 1.6s ease-in-out;stroke-dasharray:1;stroke-dashoffset:{{diamondOffset}}">
+          <path pathLength="1" d="M20 20H380V380H20Z"/><path pathLength="1" d="M20 20L380 380"/><path pathLength="1" d="M380 20L20 380"/><path pathLength="1" d="M200 20L380 200L200 380L20 200Z"/>
+        </g>
+      </svg>
+      <div aria-hidden="true" class="ball" style="left:{{orbX}};top:{{orbY}}"><b></b></div>
+      <sc-for list="{{houses}}" as="h" hint-placeholder-count="12">
+        <button onClick="{{h.pick}}" aria-label="{{h.aria}}" style="position:absolute;left:{{h.x}};top:{{h.y}};width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:1px solid {{h.ring}};background:{{h.bg}};color:{{h.fg}};font:300 18px Fraunces,serif;cursor:pointer;z-index:2;transition:left 1.4s cubic-bezier(.7,0,.2,1),top 1.4s cubic-bezier(.7,0,.2,1),color .4s .8s,background-color .4s .8s,border-color .4s .8s">{{h.n}}</button>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section id="grahas" style="border-top:1px solid #27141B;padding:clamp(64px,9vw,128px) clamp(32px,5vw,64px);max-width:1240px;margin:0 auto">
+  <p style="margin:0 0 20px;font-size:11px;letter-spacing:.32em;color:#D4AF37">02 — PLANETARY INTELLIGENCE</p>
+  <h2 style="margin:0 0 56px;max-width:520px;font-family:Fraunces,serif;font-weight:300;font-size:clamp(34px,4vw,52px);line-height:1.12">Nine forces. Nine parts of who you are.</h2>
+  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.6vw,20px)">
+    <sc-for list="{{grahas}}" as="g" hint-placeholder-count="9">
+      <div style="background:{{g.bg}};color:{{g.fg}};border:2px solid #8A6A22;border-radius:14px;padding:clamp(14px,2.4vw,32px) 4px;text-align:center">
+        <div style="font-family:'Noto Sans Symbols','Noto Sans Symbols 2';font-size:clamp(40px,7vw,92px);line-height:1.2">{{g.glyph}}</div>
+        <div style="font-family:Fraunces,serif;font-size:clamp(18px,2.6vw,32px)">{{g.name}}</div>
+        <div style="margin-top:4px;font-size:clamp(11px,1.2vw,15px)">{{g.theme}}</div>
+      </div>
+    </sc-for>
+  </div>
+</section>
+
+<section id="readings" style="background:#F7F3ED;color:#2C1810;padding:clamp(64px,9vw,128px) clamp(32px,5vw,64px)">
+  <div style="max-width:1140px;margin:0 auto">
+    <p style="margin:0 0 20px;font-size:11px;letter-spacing:.32em;color:#4A001F">03 — READINGS</p>
+    <h2 style="margin:0 0 12px;max-width:620px;font-family:Fraunces,serif;font-weight:300;font-size:clamp(34px,4vw,52px);line-height:1.12">Consultations built around what you're actually asking.</h2>
+    <p style="margin:0 0 48px;color:#5F524C">Turn a card to read what's inside.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:28px">
+      <sc-for list="{{services}}" as="s" hint-placeholder-count="5">
+        <article style="perspective:1200px;display:flex;flex-direction:column;gap:12px">
+          <button onClick="{{s.flip}}" aria-label="{{s.aria}}" style="all:unset;cursor:pointer;display:grid;flex:1;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.6,0,.2,1);transform:{{s.turn}}">
+            <span style="grid-area:1/1;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;padding:28px 22px;border:1px solid #4A001F;outline:1px solid #B8974A;outline-offset:-8px;border-radius:140px 140px 10px 10px;background:#FFFCF6">
+              <span style="font-size:11px;letter-spacing:.3em;color:#4A001F">{{s.n}}</span>
+              <svg viewBox="0 0 100 100" aria-hidden="true" style="width:110px;height:110px" fill="none" stroke="#4A001F"><circle cx="50" cy="50" r="46" opacity=".4"></circle><path class="draw" pathLength="1" d="{{s.art}}"></path></svg>
+              <span style="font-family:Fraunces,serif;font-size:23px;line-height:1.25">{{s.title}}</span>
+              <span style="font-family:Fraunces,serif;font-size:32px;color:#4A001F">{{s.price}}</span>
+              <span style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#5F524C">{{s.mode}}</span>
+            </span>
+            <span style="grid-area:1/1;backface-visibility:hidden;transform:rotateY(180deg);display:flex;flex-direction:column;justify-content:center;gap:18px;text-align:center;padding:28px 24px;border-radius:140px 140px 10px 10px;background:#4A001F;color:#F3EBDD">
+              <span style="font-family:Fraunces,serif;font-style:italic;font-size:22px;color:#E9CE8E">{{s.title}}</span>
+              <span style="font-size:15px;line-height:1.7">{{s.desc}}</span>
+            </span>
+          </button>
+          <a href="#cta" style="min-height:48px;display:flex;align-items:center;justify-content:center;border:1px solid #4A001F;border-radius:999px;color:#4A001F;font-size:12px;letter-spacing:.16em;text-transform:uppercase">{{s.cta}}</a>
+        </article>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section id="cta" style="position:relative;text-align:center;padding:clamp(80px,11vw,160px) clamp(32px,5vw,64px)">
+  <svg viewBox="0 0 400 400" aria-hidden="true" style="position:absolute;left:50%;top:50%;width:520px;height:520px;margin:-260px 0 0 -260px;opacity:.22" fill="none" stroke="#D4AF37">
+    <circle class="draw" pathLength="1" cx="200" cy="200" r="190"/><path class="draw" pathLength="1" d="M200 20L356 290H44Z"/><path class="draw" pathLength="1" d="M200 380L44 110H356Z"/><circle class="draw" pathLength="1" cx="200" cy="200" r="90"/>
+  </svg>
+  <h2 style="position:relative;margin:0 0 36px;font-family:Fraunces,serif;font-weight:300;font-size:clamp(44px,6vw,76px)">Let's read your <em style="color:#E9CE8E">sky.</em></h2>
+  <a href="#readings" style="position:relative;display:inline-flex;align-items:center;min-height:56px;padding:0 32px;border-radius:999px;background:#D4AF37;color:#140008;font-size:13px;font-weight:500;letter-spacing:.16em;text-transform:uppercase">Book your reading →</a>
+</section>
+
+<footer style="border-top:1px solid #27141B;text-align:center;padding:48px 32px 96px;font-size:13px;color:#9A8C87;line-height:2.2">
+  <div style="font-family:Fraunces,serif;font-weight:900;font-size:26px;letter-spacing:-.02em;font-variation-settings:'opsz' 144;color:#F3EBDD">Ask <em style="color:#D4AF37">Shubh</em></div>
+  <div>Vedic Astrology · Tarot · Personal Guidance</div>
+  <div>About · Services · Contact · Privacy Policy · Refund Policy</div>
+  <div>© 2026 Shubhdeep Kour. All rights reserved.</div>
+</footer>
+
+<a href="https://wa.me/917009079547?text=Hi%2C%20I%27d%20like%20to%20know%20more%20about%20a%20reading." target="_blank" aria-label="Chat on WhatsApp" style="position:fixed;right:20px;bottom:20px;z-index:6;width:56px;height:56px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center">
+  <svg viewBox="0 0 24 24" aria-hidden="true" style="width:28px;height:28px" fill="none" stroke="#062B14" stroke-width="1.8"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9c0 3 3 6 6 6l1-1.500-2-1-1 1c-1-.4-2-1.400-2.500-2.500l1-1-1-2z"/></svg>
+</a>
+</div>
+</template>
+<script>
+class DCLogic {
+  constructor() { this.props = {}; }
+  setState(u) {
+    this.state = { ...this.state, ...(typeof u === 'function' ? u(this.state) : u) };
+    if (this.update && !this.queued) { this.queued = true; requestAnimationFrame(() => { this.queued = false; this.update(); }); }
+  }
+}
+function mount(component) {
+  const get = (scope, path) => {
+    path = path.trim();
+    if (path === 'true') return true;
+    if (path === 'false') return false;
+    return path.split('.').reduce((o, k) => (o == null ? o : o[k]), scope);
+  };
+  const fill = (text, scope) => text.replace(/\{\{([^}]*)\}\}/g, (_, p) => get(scope, p) ?? '');
+  const hole = (el, name) => el.getAttribute(name).replace(/[{}]/g, '').trim();
+  const first = component.renderVals();
+  const binds = [];
+  const walk = (node, scope) => {
+    if (node.nodeType === 3) {
+      const text = node.data;
+      if (text.includes('{{')) binds.push((v) => { const x = String(fill(text, scope(v))); if (node.data !== x) node.data = x; });
+      return;
+    }
+    if (node.nodeType !== 1) return;
+    if (node.localName === 'sc-for') {
+      const list = hole(node, 'list'), as = node.getAttribute('as');
+      get(scope(first), list).forEach((_, i) => {
+        const inner = (v) => ({ ...scope(v), [as]: get(scope(v), list)[i] });
+        [...node.childNodes].forEach((child) => { const copy = child.cloneNode(true); node.before(copy); walk(copy, inner); });
+      });
+      node.remove();
+      return;
+    }
+    if (node.localName === 'sc-if') {
+      const cond = hole(node, 'value'), anchor = document.createComment('if'), kids = [...node.childNodes];
+      node.replaceWith(anchor);
+      const box = document.createDocumentFragment();
+      kids.forEach((k) => box.append(k));
+      kids.forEach((k) => walk(k, scope));
+      const live = () => kids.filter((k) => k.parentNode);
+      binds.push((v) => {
+        if (get(scope(v), cond)) { if (kids.some((k) => k.parentNode === box)) anchor.after(box); }
+        else live().forEach((k) => box.append(k));
+      });
+      return;
+    }
+    [...node.attributes].forEach(({ name, value }) => {
+      if (!value.includes('{{')) return;
+      if (name.startsWith('on')) {
+        let handler;
+        node.removeAttribute(name);
+        node.addEventListener(name.slice(2), (e) => handler && handler(e));
+        binds.push((v) => { handler = get(scope(v), value.replace(/[{}]/g, '')); });
+      } else {
+        let last;
+        binds.push((v) => { const x = String(fill(value, scope(v))); if (x !== last) { last = x; node.setAttribute(name, x); } });
+      }
+    });
+    [...node.childNodes].forEach((child) => walk(child, scope));
+  };
+  const frag = document.getElementById('page').content; // inert until appended, so raw {{holes}} are never validated
+  const app = document.getElementById('app');
+  [...frag.childNodes].forEach((n) => walk(n, (v) => v));
+  component.update = () => { const v = component.renderVals(); binds.forEach((b) => b(v)); };
+  component.update();
+  app.append(frag);
+  component.componentDidMount && component.componentDidMount();
+}
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('article a')) return;
+  e.preventDefault();
+  const note = document.getElementById('soon');
+  note.classList.add('on');
+  clearTimeout(note.timer);
+  note.timer = setTimeout(() => note.classList.remove('on'), 2600);
+});
+
+class Component extends DCLogic {
+  state = { house: 0, kundli: false, cur: 'INR', flipped: {}, tx: 0, ty: 0, p: 0, scrolled: false, menu: false };
+  componentDidMount() {
+    this.onMove = (e) => this.setState({ tx: (e.clientX / window.innerWidth - .5) * 12, ty: (e.clientY / window.innerHeight - .5) * -12 });
+    this.onScroll = (e) => {
+      const d = document.documentElement, max = d.scrollHeight - d.clientHeight;
+      const y = window.scrollY || d.scrollTop || (e && e.target && e.target.scrollTop) || 0;
+      this.setState({ p: max > 0 ? Math.min(1, y / max) : 0, scrolled: y > 24 });
+    };
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) window.addEventListener('mousemove', this.onMove);
+    window.addEventListener('scroll', this.onScroll, true);
+    this.auto();
+  }
+  auto() {
+    clearInterval(this.timer);
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) this.timer = setInterval(() => this.step(), 4500);
+  }
+  // Every morph, in either direction, floats the orb on to the next house.
+  step() {
+    this.setState((s) => ({ kundli: !s.kundli, house: (s.house + 1) % 12 }));
+  }
+  componentWillUnmount() {
+    clearInterval(this.timer);
+    window.removeEventListener('mousemove', this.onMove);
+    window.removeEventListener('scroll', this.onScroll, true);
+  }
+  renderVals() {
+    const { house, kundli, cur, flipped, tx, ty, p, menu } = this.state;
+    const T = '︎';
+    const G = ['☉', '☽', '♂', '☿', '♃', '♀', '♄', '☊', '☋'].map((g) => g + T);
+    const orb = (i, inset, secs, start, rev) => ({ glyph: G[i], inset: inset + '%', dur: secs + 's', delay: (-secs * start / 360) + 's', dir: rev ? 'reverse' : 'normal' });
+    const orbits = [orb(1, 40, 18, 40), orb(3, 35, 28, 190), orb(5, 30, 40, 300), orb(0, 25, 55, 140), orb(2, 19, 75, 235), orb(4, 13, 105, 20), orb(6, 7, 150, 170), orb(7, 1, 130, 75, true), orb(8, 1, 130, 255, true)];
+    const labels = [['Identity', 'Self'], ['Wealth', 'Resources'], ['Communication', 'Expression'], ['Home', 'Roots'], ['Creativity', 'Romance'], ['Health', 'Service'], ['Partnership', 'Marriage'], ['Transformation', 'Depth'], ['Purpose', 'Dharma'], ['Career', 'Status'], ['Community', 'Gains'], ['Release', 'Spirit']];
+    const diamond = [[200, 110], [110, 52], [52, 110], [110, 200], [52, 290], [110, 348], [200, 290], [290, 348], [348, 290], [290, 200], [348, 110], [290, 52]];
+    const ord = (n) => n + (n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th');
+    const houses = labels.map((l, i) => {
+      const a = (180 + (i + .5) * 30) * Math.PI / 180;
+      const xy = kundli ? diamond[i] : [200 + 152 * Math.cos(a), 200 - 152 * Math.sin(a)];
+      const on = i === house;
+      return { n: i + 1, aria: ord(i + 1) + ' house: ' + l[0], x: (xy[0] / 4) + '%', y: (xy[1] / 4) + '%', ring: on ? 'transparent' : '#6B5320', bg: on ? 'transparent' : '#140008', fg: on ? '#140008' : '#E9CE8E', anim: on ? 'glow 2.2s ease-in-out infinite' : 'none', pick: () => { this.setState({ house: i }); this.auto(); } };
+    });
+    const names = [['Sun', 'Surya', 'Identity'], ['Moon', 'Chandra', 'Emotions'], ['Mars', 'Mangala', 'Drive'], ['Mercury', 'Budha', 'Intellect'], ['Jupiter', 'Guru', 'Expansion'], ['Venus', 'Shukra', 'Relationships'], ['Saturn', 'Shani', 'Discipline'], ['Rahu', 'North node', 'Desire'], ['Ketu', 'South node', 'Detachment']];
+    const TONE = [['#D4AF37', '#140008'], ['#F3EBDD', '#140008'], ['#6E1030', '#F3EBDD'], ['#2E1A24', '#E9CE8E'], ['#E9CE8E', '#140008'], ['#C58E9B', '#140008'], ['#2A2147', '#F3EBDD'], ['#140008', '#D4AF37'], ['#C9A27E', '#140008']];
+    const grahas = names.map((n, i) => ({ glyph: G[i], name: n[0], theme: n[2], bg: TONE[i][0], fg: TONE[i][1] }));
+    const S = [
+      ['Tarot — One Question', '₹333', '$15', 'Voice note or written · 2–5 days', 'Have one specific question on your mind? A focused reading dedicated entirely to one situation — love, career, or any decision you\'re weighing.', 'M50 16L58 42L84 50L58 58L50 84L42 58L16 50L42 42Z', 'Ask a question'],
+      ['General Tarot Reading', '₹1,111', '$49', 'Live · 20 min', 'A comprehensive tarot session covering your current situation, emotions, relationships, career, opportunities, and the energies surrounding you.', 'M50 22a28 28 0 1 0 .1 0M50 8V22M50 78V92M8 50H22M78 50H92M20 20l10 10M70 70l10 10M80 20L70 30M30 70L20 80', 'Pick a slot'],
+      ['Love Tarot Reading', '₹2,100', '$69', 'Live · 30–40 min', 'A deep-dive session on your love life — feelings, intentions, relationship dynamics, hidden energies, and future potential.', 'M40 26a24 24 0 1 0 .1 0M60 26a24 24 0 1 0 .1 0M50 62V84M40 74H60', 'Pick a slot'],
+      ['Career Tarot Reading', '₹2,100', '$69', 'Live · 30–40 min', 'Clarity on your professional path — job opportunities, career changes, business decisions, and what may be blocking your progress.', 'M22 80L50 18L78 80M32 58H68M50 18V90M14 80H86', 'Pick a slot'],
+      ['Birth Chart + Remedies', '₹2,500', '$89', 'Live · up to 30 min', 'A personalised astrology consultation based on your exact date, time, and place of birth — personality, career, relationships, and practical remedies.', 'M18 18H82V82H18ZM18 18L82 82M82 18L18 82M50 18L82 50L50 82L18 50Z', 'Pick a slot']
+    ];
+    const services = S.map((s, i) => ({ n: '0' + (i + 1), title: s[0], price: cur === 'INR' ? s[1] : s[2], mode: s[3], desc: s[4], art: s[5], cta: s[6], aria: 'Turn card: ' + s[0] + ', ' + (cur === 'INR' ? s[1] : s[2]), turn: flipped[i] ? 'rotateY(180deg)' : 'rotateY(0deg)', flip: () => this.setState({ flipped: { ...flipped, [i]: !flipped[i] } }) }));
+    return {
+      orbX: houses[house].x, orbY: houses[house].y,
+      orbits,
+      barBg: this.state.scrolled ? 'rgba(20,0,8,.88)' : 'rgba(20,0,8,0)',
+      barLine: this.state.scrolled ? 'rgba(212,175,55,.3)' : 'rgba(212,175,55,0)',
+      barShadow: this.state.scrolled ? '0 10px 30px rgba(0,0,0,.35)' : 'none',
+      barBlur: this.state.scrolled ? 'blur(12px)' : 'none', houses, grahas, services,
+      menuOpen: menu, toggleMenu: () => this.setState({ menu: !menu }), closeMenu: () => this.setState({ menu: false }),
+      menuLabel: menu ? 'Close menu' : 'Open menu', menuIcon: menu ? 'M6 6L18 18M18 6L6 18' : 'M4 7H20M4 12H20M4 17H20',
+      house: { label: labels[house][0], sub: ord(house + 1) + ' House — ' + labels[house][1] },
+      morph: () => { this.step(); this.auto(); },
+      morphLabel: kundli ? 'Show the sky wheel' : 'Unfold into kundli',
+      wheelOpacity: kundli ? 0 : 1, wheelTurn: kundli ? 'rotate(45deg) scale(.85)' : 'rotate(0deg)', diamondOffset: kundli ? 0 : 1,
+      currency: cur === 'INR' ? '₹ INR' : '$ USD', toggleCur: () => this.setState({ cur: cur === 'INR' ? 'USD' : 'INR' }),
+      tilt: 'rotateX(' + (68 + ty * .6) + 'deg) rotateY(' + tx + 'deg)',
+      transitTop: 'calc(' + (p * 100) + '% - 12px)', transitGlyph: G[Math.min(8, Math.floor(p * 9))]
+    };
+  }
+}
+
+mount(new Component());
+</script>
+</body>
+</html>

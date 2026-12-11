@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ask Shubh: website design options</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,900;1,9..144,900&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#140008;color:#F3EBDD;font-family:Inter,sans-serif;line-height:1.65}
+header,main,footer{max-width:1180px;margin:0 auto;padding:0 20px}
+header{text-align:center;padding-top:64px;padding-bottom:48px}
+.mark{font:900 28px Fraunces,serif;letter-spacing:-.02em;font-variation-settings:'opsz' 144}
+.mark em{color:#D4AF37}
+h1{font:300 clamp(36px,6vw,60px)/1.1 Fraunces,serif;margin:28px 0 14px}
+header p{max-width:520px;margin:0 auto;color:#C2B3AC}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:64px 40px;padding-bottom:64px}
+article{display:flex;flex-direction:column}
+.shots{position:relative;display:block;padding:0 24px 28px 0}
+.shots img{display:block;border-radius:12px;border:1px solid rgba(212,175,55,.35)}
+.desk{width:100%;height:auto}
+.phone{position:absolute;right:0;bottom:0;width:23%;height:auto;box-shadow:0 16px 40px rgba(0,0,0,.6)}
+.shots:hover .desk{border-color:#D4AF37}
+.num{margin:24px 0 0;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#D4AF37}
+h2{margin:6px 0 8px;font:300 32px Fraunces,serif}
+article p{color:#C2B3AC}
+article>p:not(.num){margin:0 0 20px;flex:1}
+.go{align-self:flex-start;min-height:48px;display:flex;align-items:center;padding:0 24px;border-radius:999px;background:#D4AF37;color:#140008;text-decoration:none;font-weight:500}
+a:focus-visible{outline:2px solid #E9CE8E;outline-offset:4px}
+footer{text-align:center;padding-bottom:56px;color:#A59993;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <div class="mark">Ask <em>Shubh</em></div>
+  <h1>Four ways your website could feel</h1>
+  <p>Each option is a working home page. Open it, scroll, and tap the chart and the cards. Try it on your phone too.</p>
+</header>
+<main>
+  <article>
+    <a class="shots" href="observatory.html" aria-label="Open the Regal Observatory design">
+      <img class="desk" src="assets/thumbs/observatory-desk.jpg" alt="Regal Observatory on a computer">
+      <img class="phone" src="assets/thumbs/observatory-phone.jpg" alt="Regal Observatory on a phone">
+    </a>
+    <p class="num">Option 1</p>
+    <h2>Regal Observatory</h2>
+    <p>Antique gold on a deep plum night. A brass solar system turns quietly behind the headline. Calm, elegant and premium.</p>
+    <a class="go" href="observatory.html">View this design &rarr;</a>
+  </article>
+  <article>
+    <a class="shots" href="old-book.html" aria-label="Open the Old Book design">
+      <img class="desk" src="assets/thumbs/old-book-desk.jpg" alt="Old Book on a computer">
+      <img class="phone" src="assets/thumbs/old-book-phone.jpg" alt="Old Book on a phone">
+    </a>
+    <p class="num">Option 2</p>
+    <h2>Old Book</h2>
+    <p>The observatory as a candlelit reading table: aged paper, an old printed typeface and the classic 1909 tarot cards.</p>
+    <a class="go" href="old-book.html">View this design &rarr;</a>
+  </article>
+  <article>
+    <a class="shots" href="cosmos.html" aria-label="Open the Living Cosmos design">
+      <img class="desk" src="assets/thumbs/cosmos-desk.jpg" alt="Living Cosmos on a computer">
+      <img class="phone" src="assets/thumbs/cosmos-phone.jpg" alt="Living Cosmos on a phone">
+    </a>
+    <p class="num">Option 3</p>
+    <h2>Living Cosmos</h2>
+    <p>Glowing planets, drifting colour and a three-dimensional solar system. Dreamy and alive.</p>
+    <a class="go" href="cosmos.html">View this design &rarr;</a>
+  </article>
+  <article>
+    <a class="shots" href="mystic.html" aria-label="Open the Modern Mystic design">
+      <img class="desk" src="assets/thumbs/mystic-desk.jpg" alt="Modern Mystic on a computer">
+      <img class="phone" src="assets/thumbs/mystic-phone.jpg" alt="Modern Mystic on a phone">
+    </a>
+    <p class="num">Option 4</p>
+    <h2>Modern Mystic</h2>
+    <p>Big bold type, bright colour and graphic tarot cards. Playful and made for social media.</p>
+    <a class="go" href="mystic.html">View this design &rarr;</a>
+  </article>
+</main>
+<footer>Design preview. Home page only: booking and payment screens come next.</footer>
+</body>
+</html>
