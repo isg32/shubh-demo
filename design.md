@@ -203,13 +203,22 @@ The client rejected the dark gold / old book / cosmos / mystic round. Those file
 New brief: 2007 soft girl aesthetic, sea / ocean core, Shubh's own photos in the design. Reference for feel only:
 https://www.shicuki.com/ (dreamy astrologer collage). Do not copy its artwork or layout.
 
-`preview/index.html` links three working home pages:
+`preview/index.html` links three working home pages.
+
+Feedback on the first ocean pass (20 Dec): too generic, not 2007 enough. Wanted: sharp corners, funky fonts, a dense
+graphic collage in the hero like the reference, and a subtle moving background.
+
+Shared rules since then: square corners (circles only for pearls, orbs, planets), hard offset shadows and double
+borders, a holographic collage around Shubh, a North Indian kundli in line art, drifting clouds plus a sparkle or
+bubble canvas (still under reduced motion).
 
 | Page | Mood | Type | Signature |
 |---|---|---|---|
-| `mermaid.html` | Pink sunset sinking into seafoam | Playfair Display, Quicksand, Caveat | cut-out before a sun setting into the waves, waves, polaroid, shell cards, pearl house ring |
-| `aqua.html` | 2007 aqua gloss | Fredoka, Nunito, VT323 | desktop windows, profile card, gel buttons, bubbles, sparkle cursor, buddy list |
-| `lagoon.html` | Moonlit night dive | Cormorant Garamond, Jost | cut-out against the moon, jellyfish, readings as a descent, ripple house ring |
+| `mermaid.html` | Pink glitter scrapbook | Italianno, Josefin Sans, Silkscreen | pinned notes, script headline, shell cards, pearl house ring |
+| `aqua.html` | 2007 desktop | Bagel Fat One, Pixelify Sans, Comic Neue | windows, folders, buddy list, stickers, sparkle cursor |
+| `lagoon.html` | Midnight fantasy | Cinzel Decorative, Great Vibes, Jost | opal moon, foil headline, framed cards, ripple house ring |
 
-Art: shells and jellyfish are cut from Ernst Haeckel's *Kunstformen der Natur* plates (public domain, via Wikimedia
-Commons). Photos are Shubh's own (`ask.shhubh__*`), cut out locally.
+Art, all from Wikimedia Commons and listed there as public domain: Ernst Haeckel, *Kunstformen der Natur* plates;
+`Moon nearside LRO.jpg` (NASA/GSFC/Arizona State University), `Jupiter by Cassini-Huygens.jpg` (NASA/JPL/University of
+Arizona), `Saturn during Equinox.jpg` (NASA/JPL/Space Science Institute). All recoloured to an opal finish. Scallop, pearls, crystals, clouds and glitter are generated for this project.
+Photos are Shubh's own (`ask.shhubh__*`), cut out locally.
