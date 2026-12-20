@@ -212,6 +212,9 @@ Shared rules since then: square corners (circles only for pearls, orbs, planets)
 borders, a holographic collage around Shubh, a North Indian kundli in line art, drifting clouds plus a sparkle or
 bubble canvas (still under reduced motion).
 
+Phones (up to 860px) get their own full-screen hero poster with a portrait collage, not a crop of the desktop one.
+Aqua's twelve houses are old-style computer folders; the selected one opens.
+
 | Page | Mood | Type | Signature |
 |---|---|---|---|
 | `mermaid.html` | Pink glitter scrapbook | Italianno, Josefin Sans, Silkscreen | pinned notes, script headline, shell cards, pearl house ring |
