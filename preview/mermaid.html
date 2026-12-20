@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Ask Shubh: Pink Mermaid Sunset</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Quicksand:wght@500;700&family=Caveat:wght@600&family=Noto+Sans+Symbols:wght@500&family=Noto+Sans+Symbols+2&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;overflow-x:clip;line-height:1.65}img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;color:inherit}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #3a2bd0;outline-offset:3px}
+h1,h2,h3{line-height:1.08;margin:0}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+.bar{position:fixed;inset:12px 12px auto;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;border-radius:999px;border:1px solid transparent;transition:background .3s,border-color .3s,box-shadow .3s}
+.links{display:flex;gap:26px;font-weight:600;font-size:15px}.acts{display:flex;gap:8px;align-items:center}
+.cur,.book,.burger{min-height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;border:0;padding:0 18px;font-weight:700;font-size:14px}
+.burger{display:none;width:44px;padding:0}.burger svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2}
+.menu{position:absolute;right:0;top:calc(100% + 8px);display:none;flex-direction:column;min-width:220px;padding:14px 22px 20px;border-radius:26px;font-size:20px;font-weight:600}
+.menu a{padding:10px 0}.menu .book{justify-content:center;margin-top:8px;font-size:15px}.open .menu{display:flex}
+@media(max-width:860px){.links,.bar>.acts>.book{display:none}.burger{display:inline-flex}}
+@media(min-width:861px){.menu{display:none!important}}
+.wa{position:fixed;right:18px;bottom:18px;z-index:30;width:56px;height:56px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(0,0,0,.25)}
+.wa svg{width:28px;height:28px;fill:none;stroke:#06331a;stroke-width:1.9}
+.switch{position:fixed;left:14px;bottom:18px;z-index:30;display:flex;border-radius:999px;background:rgba(20,16,40,.86);color:#fff;font:600 13px system-ui,sans-serif;padding:4px}
+.switch a{min-width:36px;height:38px;display:flex;align-items:center;justify-content:center;border-radius:999px;padding:0 9px}.switch a:hover{background:#ffffff2e}
+.toast{position:fixed;left:50%;bottom:88px;translate:-50% 12px;opacity:0;pointer-events:none;z-index:60;white-space:nowrap;padding:12px 20px;border-radius:999px;background:#fff;color:#241a3d;font:600 14px system-ui,sans-serif;box-shadow:0 10px 30px #0004;transition:.3s}.toast.on{opacity:1;translate:-50% 0}
+.float{animation:float 7s ease-in-out infinite;pointer-events:none;user-select:none}
+@keyframes float{50%{translate:0 -18px;rotate:4deg}}@keyframes spin{to{rotate:360deg}}
+@keyframes twinkle{0%,100%{opacity:.15;scale:.6}50%{opacity:1;scale:1.1}}
+.spark{position:absolute;width:16px;height:16px;background:#fff;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);animation:twinkle 3.2s ease-in-out infinite;pointer-events:none}
+.glyph{font-family:'Noto Sans Symbols','Noto Sans Symbols 2',serif}
+details summary{cursor:pointer;list-style:none;font-weight:700;display:flex;justify-content:space-between;gap:16px;min-height:44px;align-items:center}
+details summary::after{content:'+';font-size:24px}details[open] summary::after{content:'–'}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+body{background:#fff3f0;color:#5b2550;font-family:'Quicksand',sans-serif;font-weight:500}
+h1,h2,h3,.logo{font-family:'Playfair Display',serif;font-weight:700}
+.hand{font-family:'Caveat',cursive;font-size:clamp(26px,3vw,34px);line-height:1.1;color:#a82d6c}
+.logo{font-size:28px;color:#7a1f57}.logo em{color:#c2397a}
+.bar.scrolled,.bar.open{background:#fff6f4ee;border-color:#f6bfd4;box-shadow:0 10px 28px #c2397a26}
+.cur,.burger{background:#fff9;color:#7a1f57;border:1.5px solid #f3a9c6}
+.book{background:linear-gradient(180deg,#d9488a,#b42a6d);color:#fff;box-shadow:inset 0 1px 0 #ffffff80,0 6px 16px #b42a6d55}
+.menu{background:#fff6f4;border:1px solid #f6bfd4;box-shadow:0 18px 40px #7a1f5730}
+.hero{position:relative;min-height:760px;overflow:hidden;background:linear-gradient(#f9a8c4 0,#ffc3b4 34%,#ffe3c2 62%,#ffd1dc 100%);display:flex;align-items:flex-end}
+.sun{position:absolute;right:-2%;bottom:-360px;width:min(760px,130vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fffdf2 0,#ffe9b8 42%,#ffc08f 68%,#ff9fb0 71%,transparent 72%)}
+.hero .wrap{width:100%;display:grid;grid-template-columns:1fr 1fr;align-items:end;position:relative;z-index:2}
+.copy{align-self:center;padding:130px 0 150px}
+h1{font-size:clamp(46px,6.4vw,86px);color:#6d1b4f}h1 em{display:block;color:#b8306f}
+.lead{max-width:440px;font-size:18px;margin:20px 0 28px}
+.cta{display:inline-flex;min-height:56px;align-items:center;padding:0 32px;border-radius:999px;background:linear-gradient(180deg,#d9488a,#a92566);color:#fff;font-weight:700;box-shadow:inset 0 2px 0 #ffffff70,0 10px 24px #a9256650}
+.me{position:relative;justify-self:center;align-self:end;height:min(690px,88vw);width:auto;max-width:none;filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 3px #fff) drop-shadow(0 18px 30px #7a1f5740);margin-bottom:-6px}
+.deco{position:absolute;z-index:3;filter:drop-shadow(0 10px 14px #7a1f5740)}
+.wave{position:absolute;left:0;bottom:-1px;width:100%;height:90px;z-index:4}.wave.flip{top:-1px;bottom:auto;rotate:180deg}
+.pearl{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff,#ffe6f1 40%,#e5b7df 75%,#c6a6e8);box-shadow:0 6px 14px #7a1f5733;pointer-events:none}
+section{position:relative;padding:110px 0}
+.about{background:#fff3f0}.about .wrap{display:grid;grid-template-columns:.8fr 1fr;gap:70px;align-items:center}
+.polaroid{justify-self:center;background:#fff;padding:14px 14px 16px;rotate:-4deg;box-shadow:0 22px 45px #7a1f5730;max-width:370px;text-align:center;position:relative}
+.polaroid::before{content:'';position:absolute;top:-16px;left:36%;width:110px;height:32px;background:#ffc0dabf;rotate:5deg}
+h2{font-size:clamp(36px,4.6vw,58px);color:#6d1b4f}
+.stats{display:flex;gap:16px;margin-top:28px;flex-wrap:wrap}.stats div{background:#fff;border-radius:26px;padding:14px 26px;box-shadow:0 8px 20px #c2397a1f;text-align:center}.stats b{display:block;font:700 30px 'Playfair Display',serif;color:#b8306f}
+.readings{background:linear-gradient(#ffd9e4,#e9d3f6 50%,#c9eee6)}
+.grid{display:flex;flex-wrap:wrap;justify-content:center;gap:26px;margin-top:52px}
+.shellcard{width:330px;max-width:100%;background:#fffdfb;border-radius:165px 165px 34px 34px;padding:30px 28px 26px;text-align:center;border:2px solid #fff;box-shadow:0 18px 40px #7a1f5722;display:flex;flex-direction:column;align-items:center;gap:10px;transition:translate .3s}
+.shellcard:hover{translate:0 -10px}.shellcard img{height:110px;width:auto}
+.shellcard h3{font-size:25px;color:#6d1b4f}.shellcard .price{font:700 38px 'Playfair Display',serif;color:#b8306f}
+.shellcard small{background:#e4f6f1;color:#145b56;border-radius:999px;padding:4px 14px;font-weight:700}.shellcard p{font-size:15px;margin:4px 0 12px;flex:1}
+.ghost{display:inline-flex;min-height:48px;align-items:center;padding:0 28px;border-radius:999px;border:2px solid #a92566;color:#8f1c55;font-weight:700}
+.chart{background:linear-gradient(#c9eee6,#a9e2e0)}.chart .wrap{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.ring{position:relative;width:min(500px,100%);aspect-ratio:1;margin:0 auto}
+.ring .mid{position:absolute;inset:25%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.ring .mid img{width:100%;height:100%;object-fit:contain;opacity:.95;animation:spin 120s linear infinite}
+.p{position:absolute;translate:-50% -50%;width:clamp(44px,11%,56px);aspect-ratio:1;border-radius:50%;border:0;font-weight:700;color:#5b2550;background:radial-gradient(circle at 32% 28%,#fff,#fdeef6 45%,#d9c3f0);box-shadow:0 8px 16px #14585833;transition:scale .3s}
+.p[aria-pressed=true]{scale:1.28;background:radial-gradient(circle at 32% 28%,#fff,#ff9fc8 40%,#c2397a);color:#fff;box-shadow:0 0 0 6px #fff,0 0 30px #ff6fae}
+.note{background:#fff;border-radius:30px;padding:22px 28px;margin-top:24px;box-shadow:0 14px 30px #14585822}.note b{font:700 34px 'Playfair Display',serif;color:#b8306f;display:block}
+.grahas{background:linear-gradient(#a9e2e0,#8fd2dc)}
+.strand{display:grid;grid-template-columns:repeat(9,1fr);gap:8px;margin-top:48px;text-align:center}
+.strand i{display:flex;margin:0 auto 10px;width:100%;max-width:94px;aspect-ratio:1;border-radius:50%;align-items:center;justify-content:center;font-style:normal;font-size:34px;color:#4a1c48;box-shadow:inset -8px -10px 20px #0000001f,0 10px 18px #0f4a5533;animation:float 6s ease-in-out infinite}
+.strand b{display:block;font-size:15px}.strand span{font-size:12px;font-weight:700}
+.faq{background:#fff3f0}.faq details{background:#fff;border-radius:26px;padding:12px 24px;margin-top:14px;box-shadow:0 8px 20px #c2397a14}
+.end{background:linear-gradient(#f9a8c4,#ffc3b4);text-align:center;padding:120px 0 150px;overflow:hidden}
+footer{background:#6d1b4f;color:#ffe6ef;text-align:center;padding:44px 20px 100px;line-height:2.1}
+@media(max-width:860px){.hero .wrap,.about .wrap,.chart .wrap{grid-template-columns:1fr}.copy{padding:120px 0 10px;text-align:center}.lead{margin-inline:auto}
+ .sun{right:-15%;bottom:-40vw}.hero .deco.wide,.hero .pearl{display:none}.me{height:auto;width:min(94%,430px)}.strand{grid-template-columns:repeat(3,1fr);gap:22px 8px}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="logo" href="#top">Ask <em>Shubh</em></a>
+  <nav class="links" aria-label="Main"><a href="#about">About</a><a href="#readings">Readings</a><a href="#chart">Your chart</a><a href="#faq">FAQ</a></nav>
+  <div class="acts"><button class="cur" aria-label="Switch currency">₹ INR</button><a class="book" href="#readings">Book now</a>
+    <button class="burger" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+  <nav class="menu" aria-label="Menu"><a href="#about">About</a><a href="#readings">Readings</a><a href="#chart">Your chart</a><a href="#faq">FAQ</a><a class="book" href="#readings">Book now</a></nav>
+</header>
+<main id="top">
+
+<div class="hero">
+  <div class="sun"></div><i class="spark" aria-hidden="true" style="left:6%;top:18%;animation-delay:-0s;scale:1"></i><i class="spark" aria-hidden="true" style="left:14%;top:62%;animation-delay:-1.2s;scale:0.7"></i><i class="spark" aria-hidden="true" style="left:31%;top:12%;animation-delay:-2.1s;scale:0.8"></i><i class="spark" aria-hidden="true" style="left:48%;top:74%;animation-delay:-0.6s;scale:0.6"></i><i class="spark" aria-hidden="true" style="left:57%;top:16%;animation-delay:-1.7s;scale:1.1"></i><i class="spark" aria-hidden="true" style="left:71%;top:9%;animation-delay:-2.6s;scale:0.7"></i><i class="spark" aria-hidden="true" style="left:88%;top:26%;animation-delay:-0.9s;scale:1"></i><i class="spark" aria-hidden="true" style="left:94%;top:64%;animation-delay:-2.2s;scale:0.8"></i><i class="spark" aria-hidden="true" style="left:79%;top:52%;animation-delay:-0.3s;scale:0.6"></i>
+  <div class="wrap">
+    <div class="copy">
+      <p class="hand">hi love, the stars left you a note ♡</p>
+      <h1>Your life has a <em>cosmic pattern</em></h1>
+      <p class="lead">A precise Vedic reading of your birth chart and soft, honest tarot guidance, from a practicing astrologer and not a generic app.</p>
+      <a class="cta" href="#readings">Dive into your reading →</a>
+    </div>
+    <img class="me" src="assets/img/shubh.webp" alt="Shubhdeep Kour" style="">
+  </div>
+  <img class="deco float" src="assets/img/chicoreus-pink.webp" alt="" style="left:-30px;bottom:30px;width:clamp(90px,13vw,190px);rotate:18deg;z-index:5" aria-hidden="true">
+  <img class="deco float" src="assets/img/guild-pink.webp" alt="" style="right:3%;bottom:70px;width:clamp(80px,11vw,160px);animation-delay:-3s;z-index:5" aria-hidden="true">
+  <img class="deco float wide" src="assets/img/harpa-pink.webp" alt="" style="left:46%;top:120px;width:clamp(56px,7vw,104px);rotate:-20deg;animation-delay:-5s" aria-hidden="true">
+  <i class="pearl float" style="left:8%;top:130px;width:38px;height:38px"></i><i class="pearl float" style="right:9%;top:150px;width:58px;height:58px;animation-delay:-2s"></i><i class="pearl float" style="left:52%;bottom:150px;width:26px;height:26px;animation-delay:-4s;z-index:5"></i>
+  <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff3f0" d="M0 45C120 5 240 5 360 45s240 40 360 0 240-40 360 0 240 40 360 0V90H0Z"/></svg>
+</div>
+<section class="about" id="about"><div class="wrap">
+  <figure class="polaroid" style="margin:0"><img class="" src="assets/img/shubh-evening.webp" alt="Shubh on an evening out, holding a bouquet" style=""><figcaption class="hand">your astro bestie ✿</figcaption></figure>
+  <div><p class="hand">a little about me</p><h2>Hi, I'm Shubh</h2><p>Shubhdeep Kour is a Tarot Reader and Vedic Astrologer with over 3 years of experience and 500+ readings delivered, helping people find clarity on love, career, finances and life direction through Tarot and Vedic Astrology.</p><p>Every reading blends birth chart analysis, current planetary transits and intuitive tarot guidance into a private, personal session.</p>
+    <div class="stats"><div><b>500+</b>readings</div><div><b>3+</b>years</div></div></div>
+</div></section>
+<section class="readings" id="readings"><div class="wrap" style="text-align:center">
+  <p class="hand">pick your pearl</p><h2>Readings, made around your question</h2>
+  <div class="grid"><article class="shellcard"><img class="" src="assets/img/harpa-pink.webp" alt="" style="" aria-hidden="true"><h3>Tarot: One Question</h3><div class="price"><span data-inr="₹333" data-usd="$15">₹333</span></div><small>Voice note or written · 2–5 days</small><p>Have one specific question on your mind? A focused reading dedicated entirely to one situation: love, career, or any decision you're weighing.</p><a class="ghost" href="#" data-book>Ask a question</a></article><article class="shellcard"><img class="" src="assets/img/astraea-pink.webp" alt="" style="" aria-hidden="true"><h3>General Tarot Reading</h3><div class="price"><span data-inr="₹1,111" data-usd="$49">₹1,111</span></div><small>Live · 20 min</small><p>A comprehensive tarot session covering your current situation, emotions, relationships, career, opportunities, and the energies surrounding you.</p><a class="ghost" href="#" data-book>Pick a slot</a></article><article class="shellcard"><img class="" src="assets/img/chicoreus-pink.webp" alt="" style="" aria-hidden="true"><h3>Love Tarot Reading</h3><div class="price"><span data-inr="₹2,100" data-usd="$69">₹2,100</span></div><small>Live · 30–40 min</small><p>A deep-dive session on your love life: feelings, intentions, relationship dynamics, hidden energies, and future potential.</p><a class="ghost" href="#" data-book>Pick a slot</a></article><article class="shellcard"><img class="" src="assets/img/guild-pink.webp" alt="" style="" aria-hidden="true"><h3>Career Tarot Reading</h3><div class="price"><span data-inr="₹2,100" data-usd="$69">₹2,100</span></div><small>Live · 30–40 min</small><p>Clarity on your professional path: job opportunities, career changes, business decisions, and what may be blocking your progress.</p><a class="ghost" href="#" data-book>Pick a slot</a></article><article class="shellcard"><img class="" src="assets/img/murex-pink.webp" alt="" style="" aria-hidden="true"><h3>Birth Chart + Remedies</h3><div class="price"><span data-inr="₹2,500" data-usd="$89">₹2,500</span></div><small>Live · up to 30 min</small><p>A personalised astrology consultation based on your exact date, time, and place of birth: personality, career, relationships, and practical remedies.</p><a class="ghost" href="#" data-book>Pick a slot</a></article></div></div></section>
+<section class="chart" id="chart"><div class="wrap">
+  <div><p class="hand">twelve little pearls</p><h2>Twelve houses, one you</h2><p>Each house of your birth chart holds a part of your life. Tap a pearl to see what it keeps.</p>
+    <div class="note" aria-live="polite"><b id="hname">Identity</b><span id="hsub">House 1 · Self</span></div></div>
+  <div class="ring"><div class="mid"><img class="" src="assets/img/astraea-pink.webp" alt="" style="" aria-hidden="true"></div><button class="p" data-house data-name="Identity" data-sub="House 1 · Self" aria-label="House 1: Identity" aria-pressed="false" style="left:50.00%;top:7.00%">1</button><button class="p" data-house data-name="Wealth" data-sub="House 2 · Resources" aria-label="House 2: Wealth" aria-pressed="false" style="left:71.50%;top:12.76%">2</button><button class="p" data-house data-name="Communication" data-sub="House 3 · Expression" aria-label="House 3: Communication" aria-pressed="false" style="left:87.24%;top:28.50%">3</button><button class="p" data-house data-name="Home" data-sub="House 4 · Roots" aria-label="House 4: Home" aria-pressed="false" style="left:93.00%;top:50.00%">4</button><button class="p" data-house data-name="Creativity" data-sub="House 5 · Romance" aria-label="House 5: Creativity" aria-pressed="false" style="left:87.24%;top:71.50%">5</button><button class="p" data-house data-name="Health" data-sub="House 6 · Service" aria-label="House 6: Health" aria-pressed="false" style="left:71.50%;top:87.24%">6</button><button class="p" data-house data-name="Partnership" data-sub="House 7 · Marriage" aria-label="House 7: Partnership" aria-pressed="false" style="left:50.00%;top:93.00%">7</button><button class="p" data-house data-name="Transformation" data-sub="House 8 · Depth" aria-label="House 8: Transformation" aria-pressed="false" style="left:28.50%;top:87.24%">8</button><button class="p" data-house data-name="Purpose" data-sub="House 9 · Dharma" aria-label="House 9: Purpose" aria-pressed="false" style="left:12.76%;top:71.50%">9</button><button class="p" data-house data-name="Career" data-sub="House 10 · Status" aria-label="House 10: Career" aria-pressed="false" style="left:7.00%;top:50.00%">10</button><button class="p" data-house data-name="Community" data-sub="House 11 · Gains" aria-label="House 11: Community" aria-pressed="false" style="left:12.76%;top:28.50%">11</button><button class="p" data-house data-name="Release" data-sub="House 12 · Spirit" aria-label="House 12: Release" aria-pressed="false" style="left:28.50%;top:12.76%">12</button></div>
+</div></section>
+<section class="grahas"><div class="wrap" style="text-align:center"><p class="hand">your cosmic necklace</p><h2>Nine grahas, nine parts of you</h2>
+  <div class="strand"><div><i class="glyph" style="background:radial-gradient(circle at 32% 28%,#fff,#ffb561 62%);animation-delay:-0.0s">☉︎</i><b>Sun</b><span>Identity</span></div><div><i class="glyph" style="background:radial-gradient(circle at 32% 28%,#fff,#dfe4ff 62%);animation-delay:-0.6s">☽︎</i><b>Moon</b><span>Emotions</span></div><div><i class="glyph" style="background:radial-gradient(circle at 32% 28%,#fff,#ff8b86 62%);animation-delay:-1.2s">♂︎</i><b>Mars</b><span>Drive</span></div><div><i class="glyph" style="background:radial-gradient(circle at 32% 28%,#fff,#8fe8b9 62%);animation-delay:-1.8s">☿︎</i><b>Mercury</b><span>Intellect</span></div><div><i class="glyph" style="background:radial-gradient(circle at 32% 28%,#fff,#ffd978 62%);animation-delay:-2.4s">♃︎</i><b>Jupiter</b><span>Expansion</span></div><div><i class="glyph" style="background:radial-gradient(circle at 32% 28%,#fff,#ffa9d6 62%);animation-delay:-3.0s">♀︎</i><b>Venus</b><span>Relationships</span></div><div><i class="glyph" style="background:radial-gradient(circle at 32% 28%,#fff,#96b4ff 62%);animation-delay:-3.6s">♄︎</i><b>Saturn</b><span>Discipline</span></div><div><i class="glyph" style="background:radial-gradient(circle at 32% 28%,#fff,#c3a2ff 62%);animation-delay:-4.2s">☊︎</i><b>Rahu</b><span>Desire</span></div><div><i class="glyph" style="background:radial-gradient(circle at 32% 28%,#fff,#e3bd9a 62%);animation-delay:-4.8s">☋︎</i><b>Ketu</b><span>Detachment</span></div></div></div></section>
+<section class="faq" id="faq"><div class="wrap" style="max-width:760px"><h2 style="text-align:center;margin-bottom:26px">Little questions</h2>
+  <details><summary>How do online readings work?</summary><p>After you book and share your details, your reading is prepared privately. Longer readings are live sessions; a single question is answered by voice note or in writing.</p></details><details><summary>Do I need to believe in astrology?</summary><p>No. Come with an open mind. The reading is meant to offer clarity and perspective, not to require belief.</p></details><details><summary>What do I need for a birth chart reading?</summary><p>Your exact date of birth, time of birth (as precise as possible) and place of birth.</p></details><details><summary>Is my information kept private?</summary><p>Yes. Your birth details and notes are used only to prepare your reading and are never shared with third parties.</p></details></div></section>
+<section class="end"><i class="spark" aria-hidden="true" style="left:6%;top:18%;animation-delay:-0s;scale:1"></i><i class="spark" aria-hidden="true" style="left:14%;top:62%;animation-delay:-1.2s;scale:0.7"></i><i class="spark" aria-hidden="true" style="left:31%;top:12%;animation-delay:-2.1s;scale:0.8"></i><i class="spark" aria-hidden="true" style="left:48%;top:74%;animation-delay:-0.6s;scale:0.6"></i><i class="spark" aria-hidden="true" style="left:57%;top:16%;animation-delay:-1.7s;scale:1.1"></i><i class="spark" aria-hidden="true" style="left:71%;top:9%;animation-delay:-2.6s;scale:0.7"></i><i class="spark" aria-hidden="true" style="left:88%;top:26%;animation-delay:-0.9s;scale:1"></i><i class="spark" aria-hidden="true" style="left:94%;top:64%;animation-delay:-2.2s;scale:0.8"></i><i class="spark" aria-hidden="true" style="left:79%;top:52%;animation-delay:-0.3s;scale:0.6"></i><p class="hand">ready when you are</p><h2 style="margin-bottom:30px">Let's read your sky</h2><a class="cta" href="#readings">Book your reading →</a><svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path fill="#6d1b4f" d="M0 45C120 5 240 5 360 45s240 40 360 0 240-40 360 0 240 40 360 0V90H0Z"/></svg></section>
+<footer><div class="logo" style="color:#fff">Ask <em style="color:#ffc0da">Shubh</em></div>Vedic Astrology · Tarot · Personal Guidance<br>askshubhtech@gmail.com · @ask.shhubh<br>© 2026 Shubhdeep Kour</footer>
+
+</main>
+<a class="wa" href="https://wa.me/917009079547?text=Hi%2C%20I%27d%20like%20to%20know%20more%20about%20a%20reading." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/></svg></a>
+<nav class="switch" aria-label="Design options"><a href="lagoon.html" aria-label="Previous design">‹</a><a href="index.html">All designs</a><a href="aqua.html" aria-label="Next design">›</a></nav>
+<div class="toast" role="status">Booking screens are the next step</div>
+<script>
+const bar=document.querySelector('.bar'),burger=document.querySelector('.burger');
+const onScroll=()=>bar.classList.toggle('scrolled',scrollY>24);addEventListener('scroll',onScroll,{passive:true});onScroll();
+const setMenu=(o)=>{bar.classList.toggle('open',o);burger.setAttribute('aria-expanded',o);burger.querySelector('path').setAttribute('d',o?'M6 6l12 12M18 6 6 18':'M4 7h16M4 12h16M4 17h16')};
+burger.addEventListener('click',()=>setMenu(!bar.classList.contains('open')));
+document.querySelectorAll('.menu a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+let usd=false;document.querySelectorAll('.cur').forEach(b=>b.addEventListener('click',()=>{usd=!usd;
+ document.querySelectorAll('[data-inr]').forEach(e=>e.textContent=usd?e.dataset.usd:e.dataset.inr);
+ document.querySelectorAll('.cur').forEach(c=>c.textContent=usd?'$ USD':'₹ INR')}));
+const toast=document.querySelector('.toast');document.querySelectorAll('[data-book]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();toast.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>toast.classList.remove('on'),2600)}));
+const houses=[...document.querySelectorAll('[data-house]')];let at=0,timer;
+const pick=(i)=>{at=i;houses.forEach((h,k)=>h.setAttribute('aria-pressed',k===i));const h=houses[i];
+ document.querySelector('#hname').textContent=h.dataset.name;document.querySelector('#hsub').textContent=h.dataset.sub};
+const auto=()=>{clearInterval(timer);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(()=>pick((at+1)%12),3200)};
+houses.forEach((h,i)=>h.addEventListener('click',()=>{pick(i);auto()}));pick(0);auto();
+</script>
+</body>
+</html>

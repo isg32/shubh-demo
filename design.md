@@ -197,78 +197,19 @@ Loaded via `next/font` (self-hosted). The heading font was matched visually agai
 
 ---
 
-## 9. Redesign directions: Home page (11 Dec 2026)
+## 9. Round two: 2007 soft girl + ocean core (20 Dec 2026)
 
-Sections 1–8 record the current site. These are three proposals for the new "Ask Shubh" Home, drawn on the
-design canvas at desktop (1280) and phone (390): https://claude.ai/artifact/4aYcmCDaTsXen56EnNqSAa
+The client rejected the dark gold / old book / cosmos / mystic round. Those files are in git history (commit `0da9228`).
+New brief: 2007 soft girl aesthetic, sea / ocean core, Shubh's own photos in the design. Reference for feel only:
+https://www.shicuki.com/ (dreamy astrologer collage). Do not copy its artwork or layout.
 
-**Same in all three:** copy and prices from `data.md`; hero → 12-house wheel that becomes a North Indian kundli
-→ nine grahas → 5 readings as flip cards → closing CTA → footer; ₹/$ toggle; WhatsApp button; One Question is
-async, the other four are live; reduced-motion turns animation off.
+`preview/index.html` links three working home pages:
 
-### A · Regal Observatory
-Antique brass instruments and engraved star charts. Quiet, premium, closest to today's brand.
+| Page | Mood | Type | Signature |
+|---|---|---|---|
+| `mermaid.html` | Pink sunset sinking into seafoam | Playfair Display, Quicksand, Caveat | cut-out before a sun setting into the waves, waves, polaroid, shell cards, pearl house ring |
+| `aqua.html` | 2007 aqua gloss | Fredoka, Nunito, VT323 | desktop windows, profile card, gel buttons, bubbles, sparkle cursor, buddy list |
+| `lagoon.html` | Moonlit night dive | Cormorant Garamond, Jost | cut-out against the moon, jellyfish, readings as a descent, ripple house ring |
 
-- **Palette:** night `#140008`, raised `#1F090A`, gold `#D4AF37`, soft gold `#E9CE8E`, cream `#F3EBDD`, parchment `#F7F3ED`, wine `#4A001F`
-- **Type:** Fraunces 300 (+ italic), Inter 300–500, wide-tracked small caps
-- **Shapes:** hairlines, tick-marked rings, arched tarot cards, 3×3 navagraha grid
-- **Motion:** armillary orrery with the grahas orbiting "you" (Rahu and Ketu opposite and retrograde), cursor tilt, yantras that draw themselves, a side rail whose graha changes as you scroll
-
-### B · Living Cosmos
-Luminous planets with depth and colour. Dreamy and alive.
-
-- **Palette:** void `#0E0322`, panel `#241043`, amber `#FFB347`, violet `#C9A6FF`, text `#F6EFE6`; one colour per graha
-- **Type:** Fraunces 300, very large and centred; Inter
-- **Shapes:** spheres, soft aurora glows, rounded panels
-- **Motion:** tilted 3D solar system (CSS only), drifting aurora, twinkling stars, floating graha carousel, glowing wheel, constellation line-draw, comet progress bar
-
-### C · Modern Mystic
-Bold editorial type and tarot-card graphics. Playful, made for Instagram visitors.
-
-- **Palette:** cream `#F3EBDD`, ink `#1E0A12`, wine `#4A001F`, marigold `#F5A623`, vermilion `#B3361A`, indigo `#2B2A6B`
-- **Type:** Fraunces 900 (+ italic) oversized; Inter 600
-- **Shapes:** hard borders, offset shadows, full-colour section blocks
-- **Motion:** shuffling Moon / Sun / Star card fan, turning sunburst, graha ticker, wheel that snaps into the kundli, zodiac sticker that spins with scroll
-
----
-
-## 10. Chosen direction: A · Regal Observatory (11 Dec 2026)
-
-Palette, type and shapes as in §9 A, with these changes. Where they differ, this section wins.
-
-- **Hero:** centred copy above Living Cosmos's tilted 3D solar system, redrawn as outlines in gold only (no fills, gradients or per-planet colours), with a tick-marked brass rim and a self-drawing yantra as the Sun.
-- **Kundli:** wheel ⇄ square every 4.5 s. Each return from square to wheel makes the next house glow (1 → 12, looping). Tapping a house selects it and the cycle continues from there.
-- **Wordmark:** "Ask Shubh" in Fraunces 900 italic, "Ask" cream `#F3EBDD`, "Shubh" gold `#D4AF37`.
-- **Navbar:** Living Cosmos style: no divider, sentence-case links, soft currency pill, solid cream "Book now" pill.
-- **Phone (≤860px):** floating buttons stacked bottom right: menu, currency, WhatsApp. The header keeps the wordmark and "Book now".
-
----
-
-## 11. Planet tiles + "old book" variant (11 Dec 2026)
-
-- **Planets (both observatory versions):** the ruled table is replaced by Modern Mystic's separate rounded tiles, 3×3, one colour per graha.
-- **A2 · Old book** (variant awaiting a decision), from a reference photo of a candlelit tarot table:
-  - Type: IM Fell English (+ SC) for headings, EB Garamond for body. Wordmark unchanged.
-  - Surfaces: aged paper `#E9D9B4` for the chart and planet "pages" (Chapter I, II); dark wood for readings; ink `#2A170B`, brick `#8E2A1A`.
-  - Light: flickering candle glows and two drawn candles in the hero.
-  - Cards: 1909 Rider-Waite-Smith scans (`assets/tarot/`, from Wikimedia Commons), celestial purple-and-gold backs. One Question → High Priestess, General → Wheel of Fortune, Love → Lovers, Career → Magician, Birth Chart → Star; Moon and Sun in the hero.
-
-**Update (11 Dec 2026):** in both observatory versions the solar system now sits *behind* the hero copy as a faint backdrop (about 28% opacity, not interactive), instead of below it. This replaces the hero layout in §10.
-
-**Update (11 Dec 2026):** A2's hero no longer has the Moon and Sun tarot cards; the candles and candle glow stay. Tarot art appears only in the readings.
-
-**Update (11 Dec 2026):** the drawn candles are also removed from A2's hero. The soft warm glow remains.
-
-**Update (11 Dec 2026):** A2's hero glow is now three embers that fade in and out one after another (7.8 s cycle), each reappearing at a random spot in the left or right margin so they stay clear of the copy.
-
-**Update (11 Dec 2026), phone header (replaces the floating buttons in §10):** the header holds the wordmark, currency toggle and hamburger, and stays fixed at the top while scrolling. "Book now" lives inside the hamburger menu. Only WhatsApp still floats.
-
-**Update (11 Dec 2026), navbar (desktop and phone):** at the top of the page there is no bar or outline, so the wordmark and buttons float. After about 24px of scroll it becomes a sticky bar: translucent night with blur, a faint gold hairline and a soft shadow.
-
-**Update (11 Dec 2026), wordmark (replaces §10):** styled like Modern Mystic's headline: Fraunces 900 at the display optical size (`opsz` 144), tracking -0.02em, upright "Ask" in cream and italic "Shubh" in gold. Header and footer.
-
-**Update (11 Dec 2026), chart motion (all four designs):** every morph, in both directions, advances one house. The highlight is a single plain glowing ball that glides from the old number to the next in step with the morph (1.4s). No swirl or pulsing.
-
-## 12. Client preview
-
-`preview/index.html` is a hub linking four working Home pages: `observatory.html` (current favourite), `old-book.html`, `cosmos.html`, `mystic.html`. Plain HTML, open directly in a browser; needs internet only for Google Fonts. They are design previews, not the production build: booking buttons show a "next step" notice.
+Art: shells and jellyfish are cut from Ernst Haeckel's *Kunstformen der Natur* plates (public domain, via Wikimedia
+Commons). Photos are Shubh's own (`ask.shhubh__*`), cut out locally.
