@@ -203,7 +203,7 @@ The client rejected the dark gold / old book / cosmos / mystic round. Those file
 New brief: 2007 soft girl aesthetic, sea / ocean core, Shubh's own photos in the design. Reference for feel only:
 https://www.shicuki.com/ (dreamy astrologer collage). Do not copy its artwork or layout.
 
-`preview/index.html` links three working home pages.
+`preview/index.html` links three working home pages. The third, Moonlit Lagoon, was replaced by Tide on 20 Dec (in git history, commit `1d8397c`).
 
 Feedback on the first ocean pass (20 Dec): too generic, not 2007 enough. Wanted: sharp corners, funky fonts, a dense
 graphic collage in the hero like the reference, and a subtle moving background.
@@ -216,9 +216,9 @@ bubble canvas (still under reduced motion).
 |---|---|---|---|
 | `mermaid.html` | Pink glitter scrapbook | Italianno, Josefin Sans, Silkscreen | pinned notes, script headline, shell cards, pearl house ring |
 | `aqua.html` | 2007 desktop | Bagel Fat One, Pixelify Sans, Comic Neue | windows, folders, buddy list, stickers, sparkle cursor |
-| `lagoon.html` | Midnight fantasy | Cinzel Decorative, Great Vibes, Jost | opal moon, foil headline, framed cards, ripple house ring |
+| `tide.html` | 2007 beach-issue teen magazine | Shrikhand, Bowlby One SC, Gochi Hand, Figtree | cover with masthead behind her, cover lines, two-question reading quiz, horoscope-page house grid |
 
 Art, all from Wikimedia Commons and listed there as public domain: Ernst Haeckel, *Kunstformen der Natur* plates;
-`Moon nearside LRO.jpg` (NASA/GSFC/Arizona State University), `Jupiter by Cassini-Huygens.jpg` (NASA/JPL/University of
+`Jupiter by Cassini-Huygens.jpg` (NASA/JPL/University of
 Arizona), `Saturn during Equinox.jpg` (NASA/JPL/Space Science Institute). All recoloured to an opal finish. Scallop, pearls, crystals, clouds and glitter are generated for this project.
 Photos are Shubh's own (`ask.shhubh__*`), cut out locally.
