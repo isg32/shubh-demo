@@ -197,31 +197,23 @@ Loaded via `next/font` (self-hosted). The heading font was matched visually agai
 
 ---
 
-## 9. Round two: 2007 soft girl + ocean core (20 Dec 2026)
+## 9. The chosen design: Dream Sky (24 Dec 2026)
 
-The client rejected the dark gold / old book / cosmos / mystic round. Those files are in git history (commit `0da9228`).
-New brief: 2007 soft girl aesthetic, sea / ocean core, Shubh's own photos in the design. Reference for feel only:
-https://www.shicuki.com/ (dreamy astrologer collage). Do not copy its artwork or layout.
+The three ocean-core options (Pink Mermaid, Aqua Gloss, Tide) were dropped. Only Dream Sky remains, and it is now the main site in `preview/`. It follows the client's 23 Dec brief: "do exactly the same as shicuki.com". Copy the layout, colours, fonts and mood, never Shicuki's artwork or branding.
 
-`preview/index.html` links three working home pages. The third, Moonlit Lagoon, was replaced by Tide on 20 Dec (in git history, commit `1d8397c`).
+**Pages** (static mock-ups, `preview/*.html`): `index.html` (home), `services.html`, `about.html`, `chart.html` (the Cosmic Map), `blog.html`, `post-*.html` (sample posts), `faq.html`, `contact.html`, `booking.html`, `privacy.html`, `refund.html`. All copy is verbatim from `data.md`.
 
-Feedback on the first ocean pass (20 Dec): too generic, not 2007 enough. Wanted: sharp corners, funky fonts, a dense
-graphic collage in the hero like the reference, and a subtle moving background.
+**Look:**
+- Fonts: Mrs Saint Delafield (logo), Playball (menu, tile titles), Pinyon Script (page titles), Jost (body), Cutive (blog titles).
+- Fixed pink sky: mauve to dusty pink to pale blue-green, with drifting clouds and animated twinkling stars on a canvas.
+- Header: script logo, currency toggle (INR/USD), Instagram and WhatsApp icons, a frosted white menu strip, and ornamental sacred-geometry towers down both edges (full page height on inner pages).
+- Home: a faded collage hero (lotus mandala, Shubh, shells, coral, a ringed planet, glitter), a rose caption band, then a white band with three photo link tiles (white frame, washed photo, curved shadow underneath), then the blog list.
+- Panels: lavender service cards and content sheets. Blog cards and article pages are white panels like Shicuki's.
+- Footer: soft mint panel, social icons, a lavender-to-rose strip of underlined links, copyright.
+- Phone: the menu strip becomes a hamburger on the left that opens a fullscreen drawer. The hero gets a portrait collage of its own.
 
-Shared rules since then: square corners (circles only for pearls, orbs, planets), hard offset shadows and double
-borders, a holographic collage around Shubh, a North Indian kundli in line art, drifting clouds plus a sparkle or
-bubble canvas (still under reduced motion).
+**Differences from the live site:** the booking page sends details to WhatsApp (the live booking is broken), the contact form opens an email, and the lead popup and floating WhatsApp button are left out.
 
-Phones (up to 860px) get their own full-screen hero poster with a portrait collage, not a crop of the desktop one.
-Aqua's twelve houses are old-style computer folders; the selected one opens.
+**Credits:** the collage art is Haeckel nature plates and NASA images (public domain, via Wikimedia Commons) plus generated pieces. `blog-zodiac.webp` is Alphonse Mucha, *Zodiac* (1896), and `blog-saturn.webp` is a NASA/JPL Cassini image of Saturn at equinox, both public domain. The three home tile photos and five service-card photos were supplied by the client side; confirm they may be published, because the repo is public.
 
-| Page | Mood | Type | Signature |
-|---|---|---|---|
-| `mermaid.html` | Pink glitter scrapbook | Italianno, Josefin Sans, Silkscreen | pinned notes, script headline, shell cards, pearl house ring |
-| `aqua.html` | 2007 desktop | Bagel Fat One, Pixelify Sans, Comic Neue | windows, folders, buddy list, stickers, sparkle cursor |
-| `tide.html` | 2007 beach-issue teen magazine | Shrikhand, Bowlby One SC, Gochi Hand, Figtree | cover with masthead behind her, cover lines, two-question reading quiz, horoscope-page house grid |
-
-Art, all from Wikimedia Commons and listed there as public domain: Ernst Haeckel, *Kunstformen der Natur* plates;
-`Jupiter by Cassini-Huygens.jpg` (NASA/JPL/University of
-Arizona), `Saturn during Equinox.jpg` (NASA/JPL/Space Science Institute). All recoloured to an opal finish. Scallop, pearls, crystals, clouds and glitter are generated for this project.
-Photos are Shubh's own (`ask.shhubh__*`), cut out locally.
+**Hero collage pieces:** the glitter coral, watercolour coral, iridescent conch shells, sparkle stars, heart and cherry-blossom vines are cut-outs the client side supplied (in a `cutouts` folder, 24 Dec); confirm they may be published, because the repo is public. The jellyfish, pearls, urchin and starfish are earlier public-domain and generated art in `assets/img/*-pink.webp`.
