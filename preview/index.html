@@ -276,6 +276,7 @@ nav.strip{display:none!important}
 <main>
 <section class="tiles" aria-label="Pages">
   <a class="tile w" href="services.html"><div class="bg"><img src="assets/img/tile-services.webp" alt=""></div><b>Our</b><span>Services</span></a>
+  <a class="tile w" href="faq.html"><div class="bg"><img src="assets/img/tile-faq.webp" alt=""></div><b>Your</b><span>Questions</span></a>
 </section>
 </main>
 <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Menu" hidden><button class="dclose" type="button" aria-label="Close menu"></button><nav aria-label="Menu"><a href="index.html">Home</a><a href="services.html">Services</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a><a href="booking.html" class="dbook">Book a Reading</a></nav></div>
@@ -313,7 +314,7 @@ bg.addEventListener('click',()=>open(true));dr.querySelector('.dclose').addEvent
 dr.addEventListener('click',e=>{if(e.target.closest('a'))open(false)});addEventListener('keydown',e=>{if(e.key==='Escape'&&!dr.hidden)open(false)});
 matchMedia('(min-width:861px)').addEventListener('change',e=>{if(e.matches&&!dr.hidden)open(false)})}(()=>{const h=document.querySelector('.hero'),b=document.querySelector('.band');if(!h||!b)return;
 const fit=()=>{if(innerWidth<=860){h.style.height='';return}const z=parseFloat(getComputedStyle(document.documentElement).zoom)||1;h.style.height='';
-for(let i=0;i<4;i++){const d=innerHeight-b.getBoundingClientRect().top;if(Math.abs(d)<1)break;h.style.height=Math.max(360,h.getBoundingClientRect().height/z+d/z)+'px'}};
+for(let i=0;i<4;i++){const d=innerHeight-(b.getBoundingClientRect().top+scrollY);if(Math.abs(d)<1)break;h.style.height=Math.max(360,h.getBoundingClientRect().height/z+d/z)+'px'}};
 fit();addEventListener('resize',fit);addEventListener('orientationchange',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit)})();(()=>{const cs=document.querySelectorAll('.bp[data-slug]');if(!cs.length)return;
 const key=s=>'ask-shubh-like:'+s,get=s=>{try{return localStorage.getItem(key(s))==='1'}catch(_){return false}};
 cs.forEach(c=>{const s=c.dataset.slug,L=c.querySelector('.clike'),n=L.querySelector('i'),sb=c.querySelector('.cshare'),sl=sb.querySelector('i');
