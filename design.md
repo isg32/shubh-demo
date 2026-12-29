@@ -221,3 +221,5 @@ The three ocean-core options (Pink Mermaid, Aqua Gloss, Tide) were dropped. Only
 **Home page = hero + services only (28 Dec):** the client asked for the first page to look the same but show only services and prices, with no intro, blog or planets. The home page is now the hero (her new photo in an arch frame, lotus outline, coral and shell collage, dimmer palette) and the price list grouped as Live phone readings, Voice note readings, Predictions & guidance and Vedic astrology. The menu is Home, Services, Book a Reading. About, Cosmic Map, Blog, FAQ and the sample posts are still in the repo but linked from nowhere. The currency toggle is hidden because no USD prices were given.
 
 The Cosmic Map page was removed on 28 Dec (client side decision); the menu is Home, Services, About, FAQ, Contact. The Cosmic Map description above is kept only as a record of the live site.
+
+The About page was removed on 29 Dec. The menu is Home, Services, FAQ, Contact, and the home page has a single link tile (Our Services). The General Reading card image is now a pastel dreamscape arch, replacing the mirror photo.
