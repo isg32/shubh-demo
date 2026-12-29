@@ -201,7 +201,7 @@ Loaded via `next/font` (self-hosted). The heading font was matched visually agai
 
 The three ocean-core options (Pink Mermaid, Aqua Gloss, Tide) were dropped. Only Dream Sky remains, and it is now the main site in `preview/`. It follows the client's 23 Dec brief: "do exactly the same as shicuki.com". Copy the layout, colours, fonts and mood, never Shicuki's artwork or branding.
 
-**Pages** (static mock-ups, `preview/*.html`): `index.html` (home), `services.html`, `about.html`, `chart.html` (the Cosmic Map), `blog.html`, `post-*.html` (sample posts), `faq.html`, `contact.html`, `booking.html`, `privacy.html`, `refund.html`. All copy is verbatim from `data.md`.
+**Pages** (static mock-ups, `preview/*.html`): `index.html` (home), `services.html`, `about.html`, `blog.html`, `post-*.html` (sample posts), `faq.html`, `contact.html`, `booking.html`, `privacy.html`, `refund.html`. All copy is verbatim from `data.md`.
 
 **Look:**
 - Fonts: Mrs Saint Delafield (logo), Playball (menu, tile titles), Pinyon Script (page titles), Jost (body), Cutive (blog titles).
@@ -217,3 +217,7 @@ The three ocean-core options (Pink Mermaid, Aqua Gloss, Tide) were dropped. Only
 **Credits:** the collage art is Haeckel nature plates and NASA images (public domain, via Wikimedia Commons) plus generated pieces. `blog-zodiac.webp` is Alphonse Mucha, *Zodiac* (1896), and `blog-saturn.webp` is a NASA/JPL Cassini image of Saturn at equinox, both public domain. The three home tile photos and five service-card photos were supplied by the client side; confirm they may be published, because the repo is public.
 
 **Hero collage pieces:** the glitter coral, watercolour coral, iridescent conch shells, sparkle stars, heart and cherry-blossom vines are cut-outs the client side supplied (in a `cutouts` folder, 24 Dec); confirm they may be published, because the repo is public. The jellyfish, pearls, urchin and starfish are earlier public-domain and generated art in `assets/img/*-pink.webp`.
+
+**Home page = hero + services only (28 Dec):** the client asked for the first page to look the same but show only services and prices, with no intro, blog or planets. The home page is now the hero (her new photo in an arch frame, lotus outline, coral and shell collage, dimmer palette) and the price list grouped as Live phone readings, Voice note readings, Predictions & guidance and Vedic astrology. The menu is Home, Services, Book a Reading. About, Cosmic Map, Blog, FAQ and the sample posts are still in the repo but linked from nowhere. The currency toggle is hidden because no USD prices were given.
+
+The Cosmic Map page was removed on 28 Dec (client side decision); the menu is Home, Services, About, FAQ, Contact. The Cosmic Map description above is kept only as a record of the live site.
